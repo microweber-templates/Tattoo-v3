@@ -17,7 +17,8 @@
         "base"
     ],
     "extra": {
-        "preview_url": "https://templates.microweber.com/tattoo/public"
+        "preview_url": "https://templates.microweber.com/tattoo/public",
+        "target-dir": "Tattoo"
     },
-    "target-dir": "Tattoo"
+    "license": "MIT"
 }
