@@ -27,11 +27,11 @@
         padding-bottom: 24px !important;
         background-color: #000 !important;
     }
-    body.Tattoo .logo-module {
+    body.Tattoo section.header-background .logo-module {
         min-width: 0 !important;
         margin: 0 !important;
     }
-    body.Tattoo .logo-module .logo-link {
+    body.Tattoo section.header-background .logo-module .logo-link {
         display: inline-flex !important;
         align-items: center;
         justify-content: center;
@@ -45,12 +45,48 @@
         line-height: 30px !important;
         overflow: visible !important;
     }
-    body.Tattoo .logo-text {
+    body.Tattoo section.header-background .logo-text {
         font-size: 20px !important;
         line-height: 30px !important;
         color: #fff !important;
         display: inline !important;
         font-weight: 400;
+    }
+    /* Footer wordmark stays the demo size. The header rule above is the
+       56 by 48 bar only. */
+    body.Tattoo section.footer-background,
+    body.Tattoo section.footer-background + .mw-layout-container {
+        overflow-x: clip;
+        background-color: #000;
+        color: #fff;
+    }
+    body.Tattoo section.footer-background .logo-text {
+        color: #fff !important;
+        font-size: 35px !important;
+        line-height: 1.2 !important;
+        font-weight: 400;
+    }
+    body.Tattoo section.footer-background .footer-skin-link ul {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    body.Tattoo section.footer-background .footer-skin-link a,
+    body.Tattoo section.footer-background .menu_element_link,
+    body.Tattoo section.footer-background .menu_element_link span {
+        color: #fff;
+        font-size: 16px;
+        font-weight: 400;
+    }
+    body.Tattoo section.footer-background + .mw-layout-container small {
+        color: #fff;
+    }
+    body.Tattoo .mw-powered-by {
+        display: none;
     }
     body.Tattoo .mw-vhmbgr-wrapper {
         width: 25px !important;
