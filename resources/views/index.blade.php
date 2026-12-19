@@ -112,6 +112,87 @@
     body.Tattoo .slick-gallery-2-holder {
         overflow-x: clip;
     }
+    /* About band is black with white type. The titles module paints
+       black through --mw-heading-color, so this section sets the variable
+       and a more specific color. */
+    body.Tattoo section.section[field="layout-titles-skin-2-mw-module-1742826312928"] {
+        background-color: #000 !important;
+        --mw-heading-color: #ffffff;
+    }
+    body.Tattoo section.section[field="layout-titles-skin-2-mw-module-1742826312928"] :is(h1, h2, h3, h4, h5, h6, p, span, font) {
+        color: #ffffff !important;
+    }
+    /* First gallery slide is the stock canyon. Paint the parlor interior. */
+    body.Tattoo #mw-module-1742829773585-pictures .picture-240 {
+        background: #000 url("/templates/tattoo/img/content/tn-motoki-tonn-rf6nlfcwsxk-unsplash-753103672.webp") center / cover no-repeat;
+    }
+    body.Tattoo #mw-module-1742829773585-pictures .picture-240 img {
+        content: url("/templates/tattoo/img/content/tn-motoki-tonn-rf6nlfcwsxk-unsplash-753103672.webp") !important;
+        object-fit: cover;
+    }
+    /* Artist cards are squares. Sally uses the color portrait, with red marks. */
+    body.Tattoo .team-card-item-image,
+    body.Tattoo .team-card-item-image > img {
+        border-radius: 0 !important;
+    }
+    body.Tattoo .team-card-item:has(img[alt="Sally Armstrong"]) .team-card-item-image {
+        background: url("/templates/tattoo/img/content/member3.jpg") center / cover no-repeat;
+    }
+    body.Tattoo .team-card-item:has(img[alt="Sally Armstrong"]) .team-card-item-image > img {
+        opacity: 0 !important;
+    }
+    body.Tattoo .team-card-item .col-lg-8::after {
+        content: "\F020C\00a0\00a0\F0544\00a0\00a0\F033B";
+        display: block;
+        margin-top: 12px;
+        font-family: "Material Design Icons", sans-serif;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 40px;
+        line-height: 1;
+        letter-spacing: 8px;
+        color: #ff0000;
+        -webkit-font-smoothing: antialiased;
+    }
+    /* FAQ rows are the warm gray, with the existing black type. */
+    body.Tattoo .mw-accordion-module-button,
+    body.Tattoo .mw-accordion-module-button:hover,
+    body.Tattoo .mw-accordion-faq-skin-card {
+        background-color: rgb(244, 243, 241) !important;
+        border-color: rgb(244, 243, 241) !important;
+    }
+    /* Contact hero is the tattooed back. The address band is white on black. */
+    body.Tattoo #background-layout--mw-module-1742830820536 .mw-layout-background-block,
+    body.Tattoo #background-layout--mw-module-1742830820536 .mw-layout-background-node {
+        background-image: url("/templates/tattoo/img/content/http-127001-microweber-tattoo-userfiles-media-127001-clem.jpg") !important;
+        background-size: cover !important;
+        background-position: center center !important;
+    }
+    body.Tattoo #background-layout--mw-module-1742830820536 .mw-layout-background-node > img {
+        opacity: 0 !important;
+    }
+    body.Tattoo #background-layout--mw-module-1742830820536 .mw-layout-background-overlay {
+        background-color: transparent !important;
+    }
+    body.Tattoo section.section[field="layout-contacts-skin-14-mw-module-1742830820557"] {
+        background-color: #000 !important;
+    }
+    body.Tattoo section.section[field="layout-contacts-skin-14-mw-module-1742830820557"] :is(h1, h2, h3, h4, h5, h6, p, a, span, font) {
+        color: #ffffff !important;
+    }
+    /* Footer marks sit in the empty end column, under CONTACTS when stacked. */
+    body.Tattoo section.footer-background .col-md-4.text-md-end::before {
+        content: "\F020C\00a0\00a0\F0544\00a0\00a0\F033B";
+        display: inline-block;
+        font-family: "Material Design Icons", sans-serif;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 36px;
+        line-height: 1;
+        letter-spacing: 8px;
+        color: #ff0000;
+        -webkit-font-smoothing: antialiased;
+    }
 </style>
 @endsection
 
