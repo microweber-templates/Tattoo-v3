@@ -180,13 +180,12 @@
     body.Tattoo section.section[field="layout-contacts-skin-14-mw-module-1742830820557"] :is(h1, h2, h3, h4, h5, h6, p, a, span, font) {
         color: #ffffff !important;
     }
-    /* Justified gallery fades tiles in and pulls them out of flow.
-       A full-page capture then leaves a blank gap under OUR WORK.
-       Keep the six module photos in a normal grid. */
+    /* Justified gallery fades tiles out of flow, which leaves a white gap.
+       The old OUR WORK shot is six photos, then two wide photos under them. */
     body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified {
         display: grid !important;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 7px;
         height: auto !important;
         position: relative !important;
     }
@@ -199,8 +198,13 @@
         top: auto !important;
         left: auto !important;
         width: auto !important;
-        height: 340px !important;
+        height: 230px !important;
         overflow: hidden;
+        transform: none !important;
+    }
+    body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified > a:nth-child(n+7) {
+        grid-column: span 3;
+        height: 420px !important;
     }
     body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified img {
         position: static !important;
@@ -215,8 +219,13 @@
         body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified {
             grid-template-columns: 1fr 1fr;
         }
-        body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified > a {
+        body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified > a,
+        body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified > a:nth-child(n+7) {
+            grid-column: auto;
             height: 220px !important;
+        }
+        body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified > a:nth-child(n+7) {
+            grid-column: span 2;
         }
     }
     /* Static map fills the contact column. The old embed stayed a blank tile. */
