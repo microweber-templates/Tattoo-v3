@@ -180,6 +180,52 @@
     body.Tattoo section.section[field="layout-contacts-skin-14-mw-module-1742830820557"] :is(h1, h2, h3, h4, h5, h6, p, a, span, font) {
         color: #ffffff !important;
     }
+    /* Justified gallery fades tiles in and pulls them out of flow.
+       A full-page capture then leaves a blank gap under OUR WORK.
+       Keep the six module photos in a normal grid. */
+    body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        height: auto !important;
+        position: relative !important;
+    }
+    body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified > a {
+        position: relative !important;
+        opacity: 1 !important;
+        animation: none !important;
+        display: block !important;
+        inset: auto !important;
+        top: auto !important;
+        left: auto !important;
+        width: auto !important;
+        height: 340px !important;
+        overflow: hidden;
+    }
+    body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified img {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        object-fit: cover;
+    }
+    @media (max-width: 700px) {
+        body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified {
+            grid-template-columns: 1fr 1fr;
+        }
+        body.Tattoo #layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures .module-posts-template-justified > a {
+            height: 220px !important;
+        }
+    }
+    /* Static map fills the contact column. The old embed stayed a blank tile. */
+    body.Tattoo .tattoo-static-map {
+        width: 100%;
+        height: 600px;
+        object-fit: cover;
+        display: block;
+    }
     /* Footer marks sit in the empty end column, under CONTACTS when stacked. */
     body.Tattoo section.footer-background .col-md-4.text-md-end::before {
         content: "\F020C\00a0\00a0\F0544\00a0\00a0\F033B";
@@ -201,5 +247,19 @@
     <div class="edit" data-layout-container field="content" rel="content">
 
      </div>
+    <script>
+        /* OUR WORK tiles use loading=lazy, so a full-page capture leaves a blank gap. */
+        (function () {
+            var root = document.getElementById('layout-gallery-skin-15-mw-module-1742830820507-mw-module-1742830820507-pictures');
+            if (!root) return;
+            root.querySelectorAll('img').forEach(function (img) {
+                img.loading = 'eager';
+                var src = img.getAttribute('src');
+                if (!src) return;
+                img.removeAttribute('srcset');
+                img.src = src;
+            });
+        })();
+    </script>
 
 @endsection
